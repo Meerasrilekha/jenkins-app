@@ -1,0 +1,30 @@
+pipeline{
+    agent any
+    stages{
+        stage('build'){
+            steps{
+                echo 'building the application....'
+                sh 'mkdir site && echo "<h1>hello from jenkins</h1>"> site/index.html'
+            }
+        }
+
+        stage('publish'){
+            steps{
+                edho 'publishing...'
+                publishHTML(target:[
+                    reportDir: 'site',
+                    reportFiles: 'index.html',
+                    reportName: 'Simple HTML Site'
+                ])
+            }
+        }
+    }
+    post{
+        success{
+            echo 'pipeline successfull'
+        }
+        failure{
+            echo 'pipeline failed'
+        }
+    }
+}
